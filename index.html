@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site de Communication pour Appels</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <h1>Site de Communication pour Appels</h1>
+
+    <div id="registration" class="section">
+      <h2>Inscription</h2>
+      <form id="registerForm">
+        <input type="text" id="name" placeholder="Votre nom" required>
+        <input type="email" id="email" placeholder="Votre email" required>
+        <button type="submit">S'inscrire</button>
+      </form>
+      <p id="userId"></p>
+    </div>
+
+    <div id="call" class="section hidden">
+      <h2>Appeler un utilisateur</h2>
+      <input type="text" id="targetId" placeholder="ID de l'utilisateur à appeler">
+      <button id="callBtn">Appeler</button>
+      <button id="hangupBtn" class="hidden">Raccrocher</button>
+    </div>
+
+    <div id="videoContainer" class="hidden">
+      <video id="localVideo" autoplay muted></video>
+      <video id="remoteVideo" autoplay></video>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://unpkg.com/simple-peer@9/simplepeer.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
